@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+:root {
+    --radius: .875rem;
+}
+
+@theme {
+    --font-sans: 'Roboto', sans-serif;
+    --font-heading: 'Montserrat', sans-serif;
+
+    
+    --color-background: oklch(99% .005 280);
+    --color-foreground: oklch(18% .04 280);
+    --color-card: oklch(100% 0 0);
+    --color-card-foreground: oklch(18% .04 280);
+    --color-popover: oklch(100% 0 0);
+    --color-popover-foreground: oklch(18% .04 280);
+    --color-primary: oklch(55% .22 295);
+    --color-primary-foreground: oklch(99% 0 0);
+    --color-secondary: oklch(96% .01 280);
+    --color-secondary-foreground: oklch(18% .04 280);
+    --color-muted: oklch(96% .01 280);
+    --color-muted-foreground: oklch(45% .03 280);
+    --color-accent: oklch(94% .04 295);
+    --color-accent-foreground: oklch(25% .08 295);
+    --color-destructive: oklch(60% .22 25);
+    --color-destructive-foreground: oklch(99% 0 0);
+    --color-border: oklch(18% .04 280/.1);
+    --color-input: oklch(18% .04 280/.12);
+    --color-ring: oklch(55% .22 295);
+    --color-violet: oklch(55% .24 295);
+    --color-pink: oklch(65% .25 350);
+    --color-orange: oklch(72% .18 60);
+    --color-gradient-brand: linear-gradient(90deg, oklch(55% .24 295), oklch(65% .26 350), oklch(75% .18 60));
+    --color-gradient-cta: linear-gradient(135deg, oklch(55% .24 295), oklch(48% .22 280));
+    --color-gradient-bg: radial-gradient(ellipse at 50% 0%, oklch(85% .12 295/.35), transparent 60%), radial-gradient(ellipse at 80% 40%, oklch(88% .12 320/.25), transparent 55%), radial-gradient(ellipse at 10% 60%, oklch(88% .1 270/.3), transparent 55%);
+    --color-shadow-glow: 0 30px 80px -20px oklch(55% .25 295/.25);
+}
+
+
+
+@layer base {
+
+    .dark {
+        --color-background: oklch(16% .04 280);
+        --color-foreground: oklch(98% .005 280);
+        --color-card: oklch(21% .05 278);
+        --color-card-foreground: oklch(98% .005 280);
+        --color-popover: oklch(21% .05 278);
+        --color-popover-foreground: oklch(98% .005 280);
+        --color-primary: oklch(65% .22 300);
+        --color-primary-foreground: oklch(99% 0 0);
+        --color-secondary: oklch(27% .05 280);
+        --color-secondary-foreground: oklch(98% .005 280);
+        --color-muted: oklch(27% .05 280);
+        --color-muted-foreground: oklch(72% .03 280);
+        --color-accent: oklch(32% .08 290);
+        --color-accent-foreground: oklch(98% .005 280);
+        --color-destructive: oklch(65% .22 25);
+        --color-destructive-foreground: oklch(98% .005 280);
+        --color-border: oklch(100% 0 0/.1);
+        --color-input: oklch(100% 0 0/.12);
+        --color-ring: oklch(65% .22 300);
+        --color-violet: oklch(62% .24 295);
+        --color-pink: oklch(70% .25 350);
+        --color-orange: oklch(78% .18 60);
+        --color-gradient-brand: linear-gradient(90deg, oklch(65% .24 295), oklch(70% .26 350), oklch(80% .18 60));
+        --color-gradient-cta: linear-gradient(135deg, oklch(62% .24 295), oklch(55% .22 280));
+        --color-gradient-bg: radial-gradient(ellipse at 50% 0%, oklch(32% .15 290/.6), transparent 60%), radial-gradient(ellipse at 80% 40%, oklch(30% .18 320/.4), transparent 55%), radial-gradient(ellipse at 10% 60%, oklch(28% .15 270/.5), transparent 55%);
+        --color-shadow-glow: 0 30px 80px -20px oklch(55% .25 295/.45);
+    }
+
+    body {
+        @apply bg-background text-foreground font-sans;
+    }
+}
+
+
+
+
+
+@layer utilities {
+    .bg-app-glow {
+        background-image: var(--color-gradient-bg);
+    }
+
+    .text-gradient {
+        background: var(--color-gradient-brand);
+        color: #0000;
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+
+    .bg-gradient-cta {
+        background-image: var(--color-gradient-cta);
+    }
+
+    .bg-gradient-hero {
+        background-image: linear-gradient(135deg, oklch(0.72 0.19 305), oklch(0.78 0.18 30));
+    }
+
+    .shadow-glow {
+        box-shadow: var(--color-shadow-glow);
+    }
+    
+    .input {
+        @apply w-full rounded-lg min-h-12 border border-border bg-background/60 px-10 py-3 text-sm outline-none transition placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/40;
+    }
+
+    @keyframes marquee {
+        0% {
+            transform: translateX(0%);
+        }
+        100% {
+            transform: translateX(-50%); /* Moves exactly one full set of cards over */
+        }
+    }
+
+    .animate-marquee-infinite {
+        display: flex;
+        width: max-content;
+        animation: marquee 50s linear infinite;
+    }
+
+    /* Optional: Pauses the auto-scroll when a user hovers over any card */
+    .hover-pause:hover .animate-marquee-infinite {
+        animation-play-state: paused;
+    }
+
+    .slick-prev, .slick-next {
+        top: -30px !important;
+        width: 40px !important;
+        height: 40px !important;
+        background: transparent;
+        border-radius: 10px !important;
+        border: 2px solid var(--color-pink) !important;
+    }
+    
+
+    .slick-prev:before, .slick-next:before {
+        font-family: 'slick';
+        font-size: 20px;
+        line-height: 0.5 !important;
+        opacity: 1 !important;
+        color: var(--color-pink) !important;
+    }
+
+    .slick-prev {
+        left: 12px !important;
+    }
+    
+    .slick-next {
+        right: 12px !important;
+    }
+
+    .slick-next:before {
+        content: '\276F' !important; /* ❯ */
+    }
+
+    .slick-prev:before {
+        content: '\276E' !important; /* ❮ */
+    }
+
+
+    /* Custom Scrollbar */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: #0f172a;
+        border-radius: 9999px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #3b82f6;
+        border-radius: 9999px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #2563eb;
+    }
+
+    /* Firefox */
+    .custom-scrollbar {
+        scrollbar-width: thin;
+        scrollbar-color: #3b82f6 #0f172a;
+    }
+
+    @keyframes modalAnimation {
+        0% {
+            opacity: 0;
+            transform: translateY(-40px) scale(.95);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .animate-modal {
+        animation: modalAnimation 0.45s ease-out;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+
+
+}
